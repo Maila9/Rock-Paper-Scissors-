@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kukis Coklat Pastel - Rock Paper Scissors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdf6ed;
+            --card-bg: #ffffff;
+            --primary-choco: #6b4423;
+            --light-choco: #8c5a32;
+            --pastel-pink: #f7cac9;
+            --pastel-mint: #b5ead7;
+            --pastel-yellow: #fff1b8;
+            --shadow-color: rgba(107, 68, 35, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-choco);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 30px 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 12px 32px var(--shadow-color);
+            text-align: center;
+            border: 4px solid #f3e5d8;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary-choco);
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--light-choco);
+            margin-bottom: 24px;
+            opacity: 0.85;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--bg-color);
+            padding: 16px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            border: 2px dashed #e2d1c3;
+        }
+
+        .score-box h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--light-choco);
+        }
+
+        .score-num {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-choco);
+        }
+
+        .arena {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+
+        .choice-card {
+            flex: 1;
+            background: var(--bg-color);
+            border-radius: 20px;
+            padding: 16px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #eedcd0;
+        }
+
+        .choice-icon {
+            font-size: 2.8rem;
+            margin-bottom: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .choice-label {
+            font-size: 0.85rem;
+            color: var(--light-choco);
+            font-weight: 600;
+        }
+
+        .vs-badge {
+            background: var(--pastel-pink);
+            color: var(--primary-choco);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .result-banner {
+            font-size: 1.05rem;
+            font-weight: 600;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            background-color: var(--bg-color);
+            color: var(--primary-choco);
+            transition: all 0.3s ease;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-option {
+            flex: 1;
+            background-color: #fff8f0;
+            border: 2px solid #e8d5c4;
+            border-radius: 18px;
+            padding: 12px 8px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-option:hover {
+            transform: translateY(-4px);
+            background-color: var(--pastel-yellow);
+            border-color: #ffd875;
+        }
+
+        .btn-option:active {
+            transform: translateY(0);
+        }
+
+        .btn-option .icon {
+            font-size: 2rem;
+            margin-bottom: 4px;
+        }
+
+        .btn-option .text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-choco);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: none;
+            color: var(--light-choco);
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: underline;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .btn-reset:hover {
+            opacity: 1;
+        }
+
+        .bounce {
+            animation: bounceAnim 0.4s ease;
+        }
+
+        @keyframes bounceAnim {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>🍪 Pastry Showdown</h1>
+    <p class="subtitle">Pilih elemen kukis coklat pastelmu!</p>
+
+    <div class="scoreboard">
+        <div class="score-box">
+            <h3>Pemain</h3>
+            <div class="score-num" id="player-score">0</div>
+        </div>
+        <div class="score-box">
+            <h3>Komputer</h3>
+            <div class="score-num" id="computer-score">0</div>
+        </div>
+    </div>
+
+    <div class="arena">
+        <div class="choice-card">
+            <div class="choice-icon" id="player-card">❓</div>
+            <div class="choice-label">Pilihanmu</div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="choice-card">
+            <div class="choice-icon" id="computer-card">❓</div>
+            <div class="choice-label">Komputer</div>
+        </div>
+    </div>
+
+    <div class="result-banner" id="result-text">Pilih salah satu untuk mulai!</div>
+
+    <div class="controls">
+        <button class="btn-option" onclick="playRound('rock')">
+            <span class="icon">🍪</span>
+            <span class="text">Kukis</span>
+        </button>
+        <button class="btn-option" onclick="playRound('paper')">
+            <span class="icon">🧻</span>
+            <span class="text">Serbet</span>
+        </button>
+        <button class="btn-option" onclick="playRound('scissors')">
+            <span class="icon">✂️</span>
+            <span class="text">Cetakan</span>
+        </button>
+    </div>
+
+    <button class="btn-reset" onclick="resetGame()">Reset Skor</button>
+</div>
+
+<script>
+    const choices = {
+        rock: { icon: '🍪', name: 'Kukis Coklat' },
+        paper: { icon: '🧻', name: 'Serbet Pastel' },
+        scissors: { icon: '✂️', name: 'Cetakan Kukis' }
+    };
+
+    let playerScore = 0;
+    let computerScore = 0;
+
+    // Sintesis Suara (Web Audio API)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playSound(type) {
+        initAudio();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, now);
+            osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+            
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            
+            osc.start(now);
+            osc.stop(now + 0.08);
+
+        } else if (type === 'win') {
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // Arpeggio ceria C-E-G-C
+            notes.forEach((freq, index) => {
+                const noteOsc = audioCtx.createOscillator();
+                const noteGain = audioCtx.createGain();
+                noteOsc.connect(noteGain);
+                noteGain.connect(audioCtx.destination);
+
+                noteOsc.type = 'triangle';
+                noteOsc.frequency.setValueAtTime(freq, now + index * 0.08);
+
+                noteGain.gain.setValueAtTime(0.2, now + index * 0.08);
+                noteGain.gain.exponentialRampToValueAtTime(0.01, now + index * 0.08 + 0.15);
+
+                noteOsc.start(now + index * 0.08);
+                noteOsc.stop(now + index * 0.08 + 0.15);
+            });
+
+        } else if (type === 'lose') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+            osc.start(now);
+            osc.stop(now + 0.25);
+
+        } else if (type === 'draw') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(554.37, now + 0.1);
+
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+            osc.start(now);
+            osc.stop(now + 0.25);
+        }
+    }
+
+    function playRound(playerChoice) {
+        playSound('click');
+
+        const choiceKeys = Object.keys(choices);
+        const computerChoice = choiceKeys[Math.floor(Math.random() * choiceKeys.length)];
+
+        const playerCard = document.getElementById('player-card');
+        const computerCard = document.getElementById('computer-card');
+        const resultText = document.getElementById('result-text');
+
+        playerCard.textContent = choices[playerChoice].icon;
+        computerCard.textContent = choices[computerChoice].icon;
+
+        playerCard.classList.remove('bounce');
+        computerCard.classList.remove('bounce');
+        void playerCard.offsetWidth;
+        playerCard.classList.add('bounce');
+        computerCard.classList.add('bounce');
+
+        setTimeout(() => {
+            if (playerChoice === computerChoice) {
+                playSound('draw');
+                resultText.textContent = `Seri! Sama-sama ${choices[playerChoice].name} ✨`;
+                resultText.style.backgroundColor = '#fff1b8';
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                playSound('win');
+                playerScore++;
+                document.getElementById('player-score').textContent = playerScore;
+                resultText.textContent = `Menang! ${choices[playerChoice].name} mengalahkan ${choices[computerChoice].name} 🎉`;
+                resultText.style.backgroundColor = '#b5ead7';
+            } else {
+                playSound('lose');
+                computerScore++;
+                document.getElementById('computer-score').textContent = computerScore;
+                resultText.textContent = `Kalah! ${choices[computerChoice].name} mengalahkan ${choices[playerChoice].name} 💔`;
+                resultText.style.backgroundColor = '#f7cac9';
+            }
+        }, 80);
+    }
+
+    function resetGame() {
+        playSound('click');
+        playerScore = 0;
+        computerScore = 0;
+        document.getElementById('player-score').textContent = '0';
+        document.getElementById('computer-score').textContent = '0';
+        document.getElementById('player-card').textContent = '❓';
+        document.getElementById('computer-card').textContent = '❓';
+        const resultText = document.getElementById('result-text');
+        resultText.textContent = 'Skor telah direset! Mulai lagi 😊';
+        resultText.style.backgroundColor = '#fdf6ed';
+    }
+</script>
+</body>
+</html>
